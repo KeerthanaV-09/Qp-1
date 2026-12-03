@@ -1,0 +1,125 @@
+import java.util.Scanner;
+
+public class SellingPriceCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter cost price: ");
+        double costPrice = sc.nextDouble();
+        System.out.print("Enter profit percentage: ");
+        double profitPercent = sc.nextDouble();
+
+        double sellingPrice = costPrice + (costPrice * profitPercent / 100.0);
+        System.out.println("Total Selling Price: " + sellingPrice);
+    }
+}
+import java.util.Scanner;
+
+public class VowelOrConsonant {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a character: ");
+        char ch = sc.next().charAt(0);
+
+        char lower = Character.toLowerCase(ch);
+        if (!Character.isLetter(lower)) {
+            System.out.println(ch + " is not an alphabet letter.");
+        } else if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u') {
+            System.out.println(ch + " is a Vowel.");
+        } else {
+            System.out.println(ch + " is a Consonant.");
+        }
+    }
+}
+import java.util.Scanner;
+
+public class FirstAndLastDigit {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        long num = Math.abs(sc.nextLong());
+
+        long lastDigit = num % 10;
+        long firstDigit = num;
+        while (firstDigit >= 10) {
+            firstDigit /= 10;
+        }
+
+        System.out.println("First Digit: " + firstDigit);
+        System.out.println("Last Digit: " + lastDigit);
+    }
+}
+import java.util.Scanner;
+
+public class DivisibleByTwoAndFive {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter N: ");
+        int n = sc.nextInt();
+
+        for (int i = 1; i <= n; i++) {
+            if (i % 2 == 0 && i % 5 == 0) {
+                System.out.print(i + " ");
+            }
+        }
+    }
+}
+public class EvenIndexSum {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50};
+        int sum = 0;
+
+        for (int i = 0; i < arr.length; i += 2) {
+            sum += arr[i];
+        }
+
+        System.out.println("Sum of elements at even indexes: " + sum);
+    }
+}
+import java.util.Scanner;
+
+public class WeeklySalaryCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter working hours: ");
+        int hoursWorked = sc.nextInt();
+
+        int regularHours = 40;
+        int regularRate = 200;
+        int overtimeRate = 300;
+        int salary;
+
+        if (hoursWorked <= regularHours) {
+            salary = hoursWorked * regularRate;
+        } else {
+            int overtimeHours = hoursWorked - regularHours;
+            salary = (regularHours * regularRate) + (overtimeHours * overtimeRate);
+        }
+
+        System.out.println("Weekly Salary: ₹" + salary);
+    }
+}
+import java.util.Arrays;
+
+public class LeftRotateByOne {
+    public static void rotateLeftByOne(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
+        }
+
+        int firstElement = arr[0];
+        for (int i = 0; i < arr.length - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+        arr[arr.length - 1] = firstElement;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50};
+        rotateLeftByOne(arr);
+        System.out.println("Rotated Array: " + Arrays.toString(arr));
+
+        int[] single = {42};
+        rotateLeftByOne(single);
+        System.out.println("Single Element Array: " + Arrays.toString(single));
+    }
+}
